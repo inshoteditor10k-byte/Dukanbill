@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DukanBill - Billing, Udhar aur Stock App</title>
+<meta name="description" content="DukanBill: dukaan ke liye billing, udhar, stock aur thermal printer app.">
+<link rel="icon" href="logo.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f3f5f9;color:#1c2430;line-height:1.6}
+a{color:#1565c0;text-decoration:none}
+header{background:#1565c0;color:#fff;position:sticky;top:0;z-index:10}
+.wrap{max-width:960px;margin:auto;padding:0 18px}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;flex-wrap:wrap;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:#fff}
+.brand img{width:38px;height:38px;border-radius:9px}
+.nav ul{list-style:none;display:flex;gap:14px;flex-wrap:wrap}
+.nav a{color:#fff;font-size:14px;opacity:.92}
+.hero{background:linear-gradient(135deg,#1565c0,#0d47a1);color:#fff;padding:56px 0 64px;text-align:center}
+.hero h1{font-size:34px;margin-bottom:12px}
+.hero p{font-size:17px;opacity:.92;max-width:640px;margin:0 auto 24px}
+.btn{display:inline-block;background:#fff;color:#1565c0;padding:14px 26px;border-radius:12px;font-weight:700;font-size:16px;margin:6px}
+.btn.green{background:#1b8a3a;color:#fff}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #fff}
+.note{font-size:13px;opacity:.85;margin-top:10px}
+section{padding:44px 0;border-bottom:1px solid #e1e6ef}
+section:nth-of-type(even){background:#fff}
+h2{font-size:26px;margin-bottom:14px;color:#0d47a1}
+h3{font-size:18px;margin:18px 0 8px}
+p,li{font-size:15px;margin-bottom:10px}
+ul{padding-left:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 3px #0001}
+.card b{display:block;margin-bottom:4px;font-size:16px}
+.shots{display:flex;gap:14px;overflow-x:auto;padding:10px 2px 18px;scroll-snap-type:x mandatory}
+.shots figure{flex:0 0 200px;scroll-snap-align:start;background:#fff;border-radius:18px;padding:8px;box-shadow:0 2px 6px #0002}
+.shots img{width:100%;height:auto;border-radius:12px;display:block}
+.shots figcaption{font-size:13px;color:#6b7686;text-align:center;padding-top:6px}
+.pricebox{background:#e8f0fb;border-radius:14px;padding:18px;margin-top:12px}
+.pricebox table{width:100%;border-collapse:collapse;font-size:15px}
+.pricebox td{padding:8px 4px;border-bottom:1px solid #cdd9ea}
+.pricebox td:last-child{text-align:right;font-weight:700}
+.tag{display:inline-block;background:#e68900;color:#fff;font-size:12px;padding:3px 10px;border-radius:20px;margin-left:6px;vertical-align:middle}
+.contact-box{background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 3px #0001}
+footer{background:#0d2a52;color:#cfe0f5;text-align:center;padding:26px 0;font-size:14px}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand"><img src="logo.png" alt="DukanBill logo">DukanBill</div>
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#screens">Screenshots</a></li>
+      <li><a href="#download">Download</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>DukanBill: dukaan ka poora hisaab, ek app me</h1>
+    <p>Bill banao, stock rakho, udhar ka hisaab rakho, aur thermal printer se bill print karo. Bill ki sundar photo WhatsApp par bhejo.</p>
+    <a class="btn green" href="DukanBill.apk" download>Android APK Download</a>
+    <a class="btn ghost" href="#screens">Screenshots dekho</a>
+    <p class="note">Android 6.0 ya naya phone chahiye. Download ke baad "Install from unknown sources" ki permission dena padega.</p>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Main features</h2>
+    <div class="grid">
+      <div class="card"><b>Home dashboard</b>Aaj ki sales, profit, udhar baaki aur low stock alert ek jagah.</div>
+      <div class="card"><b>Billing</b>Product chuno, quantity daalo, discount lagao. Cash, UPI ya Udhar me bill banao.</div>
+      <div class="card"><b>Products aur folders</b>Dal > Moong Dal jaise folders. Unit: kg, gram, litre, ml, packet, piece, dozen, box.</div>
+      <div class="card"><b>Stock apne aap ghatta hai</b>Bill bante hi stock kam hota hai. 0 par "Out of stock" dikhta hai.</div>
+      <div class="card"><b>Udhar ka hisaab</b>Customer ka naam, phone aur address. Kitna baaki hai, kya-kya liya, sab history me.</div>
+      <div class="card"><b>Bill ki photo</b>Logo wala sundar bill PNG photo ban kar WhatsApp ya kisi bhi app par jata hai.</div>
+      <div class="card"><b>Thermal printer</b>Bluetooth thermal printer (58mm / 80mm) se print karo.</div>
+      <div class="card"><b>Reminder aur statement</b>Udhar wale customer ko reminder ya poora statement WhatsApp par bhejo.</div>
+      <div class="card"><b>Earnings report</b>Today, yesterday, 7 din, 30 din. Cash, UPI, udhar aur top selling items.</div>
+      <div class="card"><b>Backup aur restore</b>Poora data text me backup lo, naye phone me restore karo.</div>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <h2>App ki screenshots</h2>
+    <p>Ye asli screenshots hain. Left ya right scroll karke dekh sakte ho.</p>
+    <div class="shots">
+      <figure><img src="1000063870.jpg" alt="Home screen"><figcaption>Home</figcaption></figure>
+      <figure><img src="1000063868.jpg" alt="Billing screen"><figcaption>Billing</figcaption></figure>
+      <figure><img src="1000063862.jpg" alt="Products screen"><figcaption>Products</figcaption></figure>
+      <figure><img src="1000063864.jpg" alt="Udhar screen"><figcaption>Udhar</figcaption></figure>
+      <figure><img src="1000063866.jpg" alt="Earnings screen"><figcaption>Earnings</figcaption></figure>
+      <figure><img src="1000063872.jpg" alt="Settings screen"><figcaption>Settings</figcaption></figure>
+      <figure><img src="1000063874.jpg" alt="Settings printer screen"><figcaption>Printer aur Backup</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2>App download karo</h2>
+    <p><b>Steps:</b></p>
+    <ul>
+      <li>Upar ka <b>Android APK Download</b> button dabao.</li>
+      <li>Download hone par file kholo. Phone poochhe to "Allow from this source" chuno.</li>
+      <li>App install karke kholo. Bluetooth aur location ki permission ko "Allow" karo.</li>
+      <li>Settings me dukaan ka naam, address aur phone daalo.</li>
+    </ul>
+    <p class="note">Ye app Google Play Store par abhi nahi hai. APK sirf is website se milegi.</p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <p><b>App abhi free hai.</b> Koi monthly ya yearly charge nahi hai.</p>
+    <div class="pricebox">
+      <h3>Online payment (UPI QR) <span class="tag">Jald aa raha hai</span></h3>
+      <p>Jab ye feature chalu hoga, tab har online payment par platform charge ye hoga:</p>
+      <table>
+        <tr><td>Customer ka payment</td><td>₹100</td></tr>
+        <tr><td>Platform charge (5%)</td><td>₹5</td></tr>
+        <tr><td>Dukandar ko milega (95%)</td><td>₹95</td></tr>
+      </table>
+      <p style="margin-top:12px;font-size:13px;color:#6b7686">Platform charge me payment gateway (Razorpay) ka 2% + 18% GST bhi shamil hai. Cash aur Udhar bill par koi charge nahi hai.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About Us</h2>
+    <p><b>DukanBill</b> ek chhota billing app hai, jo kirana aur chhoti dukanon ke liye banaya gaya hai. Maqsad ye hai ki dukandar ko bill banane, stock sambhalne aur udhar ka hisaab rakhne ke liye koi mehenga software na lena pade.</p>
+    <p>Ye app <b>Shailesh Kumar Singh</b> ne banaya hai, aur ise <b>Shailesh Kumar Singh</b> (Proprietor) ke under chalaya jata hai.</p>
+    <p><b>Business address:</b> Banka, Hunterganj, Chatra, Jharkhand, India</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact Us</h2>
+    <div class="contact-box">
+      <p><b>Naam:</b> Shailesh Kumar Singh</p>
+      <p><b>Business:</b> Shailesh Kumar Singh (Proprietor)</p>
+      <p><b>Email:</b> <a href="mailto:supportnoteshub@gmail.com">supportnoteshub@gmail.com</a></p>
+      <p><b>Phone:</b> Sampark ke liye email karein</p>
+      <p><b>Address:</b> Banka, Hunterganj, Chatra, Jharkhand, India</p>
+      <p class="note">Shikayat, refund ya kisi bhi sawal ke liye email karein. Hum jald jawab dene ki koshish karte hain.</p>
+    </div>
+  </div>
+</section>
+
+<section id="refund">
+  <div class="wrap">
+    <h2>Refund aur Cancellation Policy</h2>
+    <h3>App ka charge</h3>
+    <p>DukanBill app abhi free hai. Isliye app ke liye koi refund nahi banta.</p>
+    <h3>Online payment (QR) ka refund</h3>
+    <ul>
+      <li>Online payment customer ne dukandar ko kiya hai. Refund ke liye customer ya dukandar ko seedha dukaan se baat karni hogi.</li>
+      <li>Galti se double payment hua ho, ya payment ho gaya par bill nahi bana, to <a href="#contact">humse email par contact karein</a>. Hum payment gateway ke through check karke refund process karwane me madad karenge.</li>
+      <li>Refund ki process payment gateway ke niyam ke hisaab se hogi. Refund aane me kuch working days lag sakte hain.</li>
+      <li>Platform charge (5%) refund hone par wapas nahi hota, jaisa payment gateway ke niyam me hota hai.</li>
+    </ul>
+    <h3>Cancellation</h3>
+    <p>App ko kabhi bhi uninstall karke band kiya ja sakta hai. Settings me "Reset entire app" se data bhi saaf ho jata hai.</p>
+  </div>
+</section>
+
+<section id="terms">
+  <div class="wrap">
+    <h2>Terms and Conditions</h2>
+    <ul>
+      <li>DukanBill ek billing aur hisaab rakhne wala app hai. Isse bane bills, stock aur udhar ka hisaab sahi rakhne ki zimmedari use karne wale dukandar ki hai.</li>
+      <li>Aap apna account, data aur dukaan ki jaankari sahi rakhne ke liye zimmedar hain.</li>
+      <li>App ka use kanooni kaam ke liye hi karein. Galat ya dhokhe wale bill na banayein.</li>
+      <li>Hum app ko behtar banane ke liye kabhi bhi features badal ya hata sakte hain.</li>
+      <li>App "jaisa hai" waise di jati hai. Stock, udhar ya bill ke hisaab me galti hone par bhi hum zimmedar nahi honge, kyunki data aapke phone me save hota hai.</li>
+      <li>Online payment ke liye payment gateway (Razorpay) ke terms bhi lagu honge.</li>
+      <li>Ye terms bharat ke kanoon ke hisaab se chalenge. Vivad ho to <b>Chatra (Jharkhand)</b> ki adalat me sunwai hogi.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <h2>Privacy Policy</h2>
+    <p>Aapki privacy hamare liye zaroori hai. Ye batata hai ki app kya data use karta hai.</p>
+    <h3>Kaunsa data phone me save hota hai</h3>
+    <ul>
+      <li>Products, folders, bills, udhar ke customers ke naam, phone aur address.</li>
+      <li>Dukaan ka naam, address aur phone (bill par chhapne ke liye).</li>
+      <li>Ye sab data <b>aapke phone me hi</b> save hota hai. Hamare kisi server par nahi jata.</li>
+    </ul>
+    <h3>Permissions kyon chahiye</h3>
+    <ul>
+      <li><b>Location:</b> sirf dukaan ya customer ka address chunne ke liye (current location ya map par). Background me location track nahi hoti.</li>
+      <li><b>Bluetooth:</b> sirf thermal printer se connect karke bill print karne ke liye.</li>
+      <li><b>Internet:</b> map dikhane aur address dhundhne ke liye. Aur bill ki photo ya backup bhejne ke liye, jo aap khud WhatsApp ya email se bhejte ho.</li>
+    </ul>
+    <h3>Data kisi ko nahi becha jata</h3>
+    <p>Hum aapka ya aapke customers ka data kisi ko bechte ya share nahi karte. Sirf kanooni zarurat hone par ya payment gateway ke liye zaroori jaankari hi share ho sakti hai.</p>
+    <h3>Data delete kaise karein</h3>
+    <p>Settings me jaakar "Reset entire app" dabayein, to phone ka saara data mit jata hai. Ya app uninstall kar dein. Koi sawal ho to <a href="#contact">humse email par contact karein</a>.</p>
+    <h3>Bachon ki privacy</h3>
+    <p>Ye app bachon ke liye nahi hai.</p>
+    <h3>Policy me badlav</h3>
+    <p>Policy badli jaye to is page par update hogi. Last updated: 21 December 2026.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 DukanBill. Sab adhikar surakshit.</p>
+    <p><a href="#about">About</a> · <a href="#contact">Contact</a> · <a href="#refund">Refund</a> · <a href="#terms">Terms</a> · <a href="#privacy">Privacy</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
