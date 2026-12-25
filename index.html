@@ -4,57 +4,64 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DukanBill - Billing, Udhar aur Stock App</title>
-<meta name="description" content="DukanBill chhoti dukanon ke liye billing, udhar aur stock software hai.">
+<meta name="description" content="DukanBill chhoti dukanon ke liye billing, udhar aur stock software hai. Android APK website se milti hai.">
 <link rel="icon" href="logo.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f7fc;color:#12203a;line-height:1.65}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f7fc;color:#12203a;line-height:1.65;overflow-x:hidden}
 a{color:#1565c0;text-decoration:none}
 .wrap{max-width:1040px;margin:auto;padding:0 20px}
-header{position:sticky;top:0;z-index:9;background:#0d47a1;color:#fff}
+
+header{position:sticky;top:0;z-index:9;background:rgba(13,71,161,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff}
 .nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;padding-bottom:12px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
 .brand img{width:36px;height:36px;border-radius:9px}
 nav{display:flex;gap:18px;flex-wrap:wrap}
 nav a,footer a{color:#fff;font-size:14px}
-.hero{background:linear-gradient(135deg,#1565c0,#082c63);color:#fff;padding:60px 0}
-.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:40px;justify-content:center}
+
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#1565c0,#082c63);color:#fff;padding:90px 0}
+.hero:before,.hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;filter:blur(70px);opacity:.4;animation:float 9s ease-in-out infinite}
+.hero:before{background:#4fc3f7;top:-120px;right:-80px}
+.hero:after{background:#26a69a;bottom:-150px;left:-100px}
+.hero .wrap{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:40px}
 .hero .text{flex:1 1 320px}
 h1{font-size:clamp(32px,6vw,52px);line-height:1.15;margin-bottom:16px}
-.btn{display:inline-block;background:#fff;color:#0d47a1;padding:13px 24px;border-radius:12px;font-weight:700;margin-top:22px}
+.hero p{font-size:17px;opacity:.94;margin-bottom:8px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-block;background:#fff;color:#0d47a1;padding:13px 24px;border-radius:12px;font-weight:700;transition:transform .2s,box-shadow .2s;box-shadow:0 14px 30px #0003}
+.btn:hover{transform:translateY(-3px)}
+.btn.green{background:#1b8a3a;color:#fff}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #fff;box-shadow:none}
 .phone{width:240px;border-radius:32px;border:10px solid #0b1220;box-shadow:0 30px 60px #0007;animation:float 6s ease-in-out infinite}
 .phone img,.shots img{display:block;width:100%;border-radius:22px}
 @keyframes float{50%{transform:translateY(-12px)}}
-section{padding:60px 0;border-bottom:1px solid #e1e8f3}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+.marquee{background:#0f1a2b;color:#fff;padding:16px 0;overflow:hidden;white-space:nowrap;font-weight:600}
+.marquee div{display:inline-block;animation:marq 24s linear infinite}
+.marquee span{margin:0 28px}
+
+section{padding:64px 0;border-bottom:1px solid #e1e8f3}
 section:nth-of-type(even){background:#fff}
 h2{font-size:28px;line-height:1.25;margin-bottom:18px;color:#0d47a1}
 h3{font-size:18px;margin:16px 0 6px}
 p,li{margin-bottom:9px}
-ul{padding-left:20px}
-.features{columns:2 300px;column-gap:40px}
-.features li{break-inside:avoid}
-.shots{display:flex;gap:18px;overflow-x:auto;padding-bottom:16px;scroll-snap-type:x mandatory}
-.shots figure{flex:0 0 210px;scroll-snap-align:start;text-align:center}
-.shots img{border:8px solid #0b1220;border-radius:28px;margin-bottom:8px}
-footer{background:#0a1a33;color:#c5d3e8;padding:32px 0;font-size:14px}
-footer nav{margin-top:10px}
-@media (prefers-reduced-motion:reduce){.phone{animation:none}html{scroll-behavior:auto}}
-
-header{position:sticky;background:rgba(13,71,161,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.hero{position:relative;overflow:hidden;padding:90px 0}
-.hero:before,.hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;filter:blur(70px);opacity:.4;animation:float 9s ease-in-out infinite}
-.hero:before{background:#4fc3f7;top:-120px;right:-80px}.hero:after{background:#26a69a;bottom:-150px;left:-100px}
-.hero .wrap{position:relative;z-index:1}
-.btn{transition:transform .2s;box-shadow:0 14px 30px #0003}.btn:hover{transform:translateY(-3px)}
-.marquee{background:#0f1a2b;color:#fff;padding:16px 0;overflow:hidden;white-space:nowrap;font-weight:600}
-.marquee div{display:inline-block;animation:marq 24s linear infinite}.marquee span{margin:0 28px}
-@keyframes marq{to{transform:translateX(-50%)}}
+ul,ol{padding-left:22px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
 .card{background:#fff;border:1px solid #e3e9f3;border-radius:20px;padding:26px;transition:transform .3s,box-shadow .3s}
 .card:hover{transform:translateY(-6px);box-shadow:0 24px 46px #1565c024}
 .card i{display:block;font-style:normal;font-size:30px;margin-bottom:8px}
-.shots figure{transition:transform .3s}.shots figure:hover{transform:translateY(-8px)}
+.shots{display:flex;gap:18px;overflow-x:auto;padding:10px 0 18px;scroll-snap-type:x mandatory}
+.shots figure{flex:0 0 210px;scroll-snap-align:start;text-align:center;transition:transform .3s}
+.shots figure:hover{transform:translateY(-8px)}
+.shots img{border:8px solid #0b1220;border-radius:28px;margin-bottom:8px}
+.box{background:#eef4fd;border-radius:16px;padding:20px 22px;margin-top:14px}
+.warn{background:#fff6e6;border-radius:16px;padding:16px 20px;margin-top:14px;font-size:14px}
+
+footer{background:#0a1a33;color:#c5d3e8;padding:32px 0;font-size:14px}
+footer nav{margin-top:10px}
+
 .js .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s,transform .8s}
 .js .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
@@ -65,7 +72,13 @@ header{position:sticky;background:rgba(13,71,161,.88);backdrop-filter:blur(14px)
 <header>
   <div class="wrap nav">
     <div class="brand"><img src="logo.png" alt="DukanBill logo">DukanBill</div>
-    <nav><a href="#features">Features</a><a href="#screens">Screens</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#screens">Screens</a>
+      <a href="#download">Download</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
 </header>
 
@@ -74,26 +87,33 @@ header{position:sticky;background:rgba(13,71,161,.88);backdrop-filter:blur(14px)
     <div class="text">
       <h1>Dukaan ka poora hisaab, ek app me</h1>
       <p>DukanBill chhoti dukanon ke liye billing, udhar aur stock sambhalne wala software hai.</p>
-      <a class="btn" href="#features">Features dekhein</a>
+      <p>Bill banao, stock rakho, udhar ka hisaab rakho, aur Bluetooth thermal printer se bill print karo.</p>
+      <div class="btns">
+        <a class="btn green" href="DukanBillcom.dukanbill.appv1.2.apk" download>Android APK Download</a>
+        <a class="btn ghost" href="#features">Features dekhein</a>
+      </div>
     </div>
     <div class="phone"><img src="Screenshot_20261221_132603.jpg" alt="DukanBill home screen"></div>
   </div>
 </div>
 
-<div class="marquee" aria-hidden="true"><div><span>Billing</span><span>Udhar</span><span>Stock</span><span>Thermal Printer</span><span>Product Photo</span><span>Earnings</span><span>Billing</span><span>Udhar</span><span>Stock</span><span>Thermal Printer</span><span>Product Photo</span><span>Earnings</span><span>Billing</span><span>Udhar</span><span>Stock</span><span>Thermal Printer</span><span>Product Photo</span><span>Earnings</span><span>Billing</span><span>Udhar</span><span>Stock</span><span>Thermal Printer</span><span>Product Photo</span><span>Earnings</span></div></div>
+<div class="marquee" aria-hidden="true"><div>
+  <span>Billing</span><span>Udhar</span><span>Stock</span><span>Thermal Printer</span><span>Product Photo</span><span>Earnings</span>
+  <span>Billing</span><span>Udhar</span><span>Stock</span><span>Thermal Printer</span><span>Product Photo</span><span>Earnings</span>
+</div></div>
 
 <section id="features">
   <div class="wrap">
     <h2>App kya karta hai</h2>
     <div class="cards">
-      <div class="card"><i>🧾</i><h3>Billing</h3><p>Product chuno, discount lagao, Cash, UPI ya Udhar me bill banao.</p></div>
-      <div class="card"><i>📦</i><h3>Products</h3><p>Folders, photo aur kg, litre, packet jaise units.</p></div>
-      <div class="card"><i>📉</i><h3>Stock</h3><p>Bill bante hi stock apne aap kam hota hai.</p></div>
-      <div class="card"><i>📒</i><h3>Udhar</h3><p>Har customer ka baaki aur poori history.</p></div>
-      <div class="card"><i>📲</i><h3>Bill bhejna</h3><p>Bill ki photo WhatsApp par bhejo.</p></div>
-      <div class="card"><i>🖨️</i><h3>Printer</h3><p>Bluetooth thermal printer, 58mm aur 80mm.</p></div>
-      <div class="card"><i>📊</i><h3>Earnings</h3><p>Aaj, 7 din aur 30 din ki report.</p></div>
-      <div class="card"><i>💾</i><h3>Backup</h3><p>Data ka backup phone me hi hota hai.</p></div>
+      <div class="card reveal"><i>🧾</i><h3>Billing</h3><p>Product chuno, discount lagao, Cash, UPI ya Udhar me bill banao.</p></div>
+      <div class="card reveal"><i>📦</i><h3>Products</h3><p>Folders, photo aur kg, litre, packet jaise units.</p></div>
+      <div class="card reveal"><i>📉</i><h3>Stock</h3><p>Bill bante hi stock apne aap kam hota hai.</p></div>
+      <div class="card reveal"><i>📒</i><h3>Udhar</h3><p>Har customer ka baaki aur poori history.</p></div>
+      <div class="card reveal"><i>📲</i><h3>Bill bhejna</h3><p>Bill ki photo WhatsApp par bhejo.</p></div>
+      <div class="card reveal"><i>🖨️</i><h3>Printer</h3><p>Bluetooth thermal printer, 58mm aur 80mm.</p></div>
+      <div class="card reveal"><i>📊</i><h3>Earnings</h3><p>Aaj, 7 din aur 30 din ki report.</p></div>
+      <div class="card reveal"><i>💾</i><h3>Backup</h3><p>Data ka backup phone me hi hota hai.</p></div>
     </div>
   </div>
 </section>
@@ -109,6 +129,27 @@ header{position:sticky;background:rgba(13,71,161,.88);backdrop-filter:blur(14px)
       <figure><img src="Screenshot_20261221_132554.jpg" alt="Earnings"><figcaption>Earnings</figcaption></figure>
       <figure><img src="Screenshot_20261221_132609.jpg" alt="Settings"><figcaption>Settings</figcaption></figure>
       <figure><img src="Screenshot_20261221_132614.jpg" alt="Printer aur Backup"><figcaption>Printer aur Backup</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2>App kaise milega</h2>
+    <p>DukanBill abhi Google Play Store par nahi hai. Aap ye website se APK download karke apne phone par install kar sakte hain.</p>
+    <div class="box">
+      <h3>Install ke steps</h3>
+      <ol>
+        <li>Upar ka <b>Android APK Download</b> button dabao.</li>
+        <li>Download hone par file kholo. Phone poochhe to "Allow from this source" chuno.</li>
+        <li>App install karke kholo. Bluetooth, location aur storage ki permission "Allow" karo.</li>
+        <li>Settings me dukaan ka naam, address aur phone daalo.</li>
+      </ol>
+    </div>
+    <div class="warn">Phone warning dikha sakta hai, kyunki app Play Store se nahi aayi. Warning par "More details" ya "Install anyway" chuno.</div>
+    <div class="box">
+      <h3>Payment ke baare me</h3>
+      <p>Is website par koi payment nahi liya jata. App ke andar billing ke liye payment (jo dukandar ke customer se hota hai) app ke backend se process hoga, website se nahi. Website sirf app ki jaankari aur download deti hai.</p>
     </div>
   </div>
 </section>
@@ -149,7 +190,7 @@ header{position:sticky;background:rgba(13,71,161,.88);backdrop-filter:blur(14px)
       <li>Software abhi free hai, isliye uske liye koi refund nahi banta.</li>
       <li>Online payment chalu hone par, saaman se juda refund customer dukandar se maangega.</li>
       <li>Double payment ya payment ke baad bill na banne par email karein. Hum payment gateway ke saath check karke refund me madad karenge.</li>
-      <li>Refund gateway ke niyam ke hisaab se kuch working days me aata hai. Gateway charge wapas na ho to platform charge me se wo hissa wapas nahi hota.</li>
+      <li>Refund gateway ke niyam ke hisaab se kuch working days me aata hai.</li>
       <li>Aap software ka use kabhi bhi band kar sakte hain.</li>
     </ul>
   </div>
@@ -178,24 +219,33 @@ header{position:sticky;background:rgba(13,71,161,.88);backdrop-filter:blur(14px)
       <li><b>Location:</b> dukaan ya customer ka address chunne ke liye.</li>
       <li><b>Bluetooth:</b> thermal printer ke liye.</li>
       <li><b>Camera aur storage:</b> product photo aur backup ke liye.</li>
-      <li><b>Internet:</b> map aur address dhundhne ke liye. Map service ko chuni hui location jati hai.</li>
+      <li><b>Internet:</b> map aur address dhundhne ke liye.</li>
     </ul>
-    <p>Hum aapka data nahi bechte. Settings me "Reset entire app" se data delete kar sakte hain. Gallery ki photos alag se hatani hongi.</p>
+    <p>Hum aapka data nahi bechte. Settings me "Reset entire app" se app ka data delete ho jata hai. Gallery ki photos alag se hatani hongi.</p>
     <p>Last updated: 24 December 2026.</p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p>&copy; 2026 DukanBill</p>
-    <nav><a href="#about">About</a><a href="#contact">Contact</a><a href="#refund">Refund</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a></nav>
+    <p>&copy; 2026 DukanBill. Sab adhikar surakshit.</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#refund">Refund</a>
+      <a href="#terms">Terms</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
   </div>
 </footer>
+
 <script>
-if('IntersectionObserver' in window){
-document.documentElement.classList.add('js');
-const io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-document.querySelectorAll('h2,.card,.shots').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+if ('IntersectionObserver' in window) {
+  document.documentElement.classList.add('js');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 }
 </script>
 </body>
