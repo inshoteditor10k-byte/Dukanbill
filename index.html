@@ -19,10 +19,12 @@ header{position:sticky;top:0;z-index:9;background:rgba(13,71,161,.95);color:#fff
 .brand img{width:36px;height:36px;border-radius:9px}
 nav{display:flex;gap:14px;flex-wrap:wrap}
 nav a,footer a{color:#fff;font-size:14px}
-.hero{background:linear-gradient(135deg,#1565c0,#082c63);color:#fff;padding:60px 0 70px;text-align:center}
+.hero{background:linear-gradient(135deg,#1565c0,#082c63);color:#fff;padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
 .hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin-bottom:14px}
-.hero p{font-size:17px;opacity:.95;max-width:640px;margin:0 auto 10px}
-.btn{display:inline-block;background:#fff;color:#0d47a1;padding:13px 24px;border-radius:12px;font-weight:700;margin-top:18px;box-shadow:0 14px 30px #0003}
+.hero p{font-size:17px;opacity:.95;margin-bottom:10px}
+.hero-img img{width:100%;max-width:300px;display:block;margin:auto;border-radius:26px;box-shadow:0 24px 60px #0006;background:#fff}
+.btn{display:inline-block;background:#fff;color:#0d47a1;padding:13px 24px;border-radius:12px;font-weight:700;margin-top:16px;box-shadow:0 14px 30px #0003;border:0;cursor:pointer;font-size:16px}
 .btn.green{background:#1b8a3a;color:#fff}
 section{padding:56px 0;border-bottom:1px solid #e1e8f3}
 section.alt{background:#fff}
@@ -31,11 +33,11 @@ h3{font-size:18px;margin:14px 0 6px}
 p,li{margin-bottom:9px}
 ul,ol{padding-left:22px}
 .sub{color:#5b6778;margin-bottom:22px}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:20px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:20px}
 .shots img{width:100%;border-radius:18px;background:#e9eef7;box-shadow:0 10px 26px #0b1f4220;display:block}
 .box{background:#eef4fd;border-radius:16px;padding:18px 20px;margin-top:16px}
-.steps{display:grid;gap:14px;margin-top:10px}
-.step{background:#fff;border:1px solid #e3e9f3;border-radius:16px;padding:16px 18px}
+.steps{display:grid;gap:12px;margin-top:10px}
+.step{background:#fff;border:1px solid #e3e9f3;border-radius:16px;padding:14px 18px}
 .step b{color:#0d47a1}
 .example{background:#f5f9ff;border-left:4px solid #1565c0;border-radius:10px;padding:14px 16px;margin-top:12px}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
@@ -50,13 +52,16 @@ button{width:100%;margin-top:auto;background:#1565c0;color:#fff;border:0;border-
 button.green{background:#1b8a3a}
 button:disabled{opacity:.6}
 .warn{background:#fff6e6;border-radius:16px;padding:14px 18px;margin-top:14px;font-size:14px}
-.secure{background:#eefaf1;border-radius:16px;padding:16px 20px}
+.secure{background:#eefaf1;border-radius:16px;padding:16px 20px;margin-top:22px}
 .result{margin-top:12px;font-weight:600}
 .ok{color:#1b8a3a}.bad{color:#d32f2f}
 .code{font-size:24px;font-weight:800;letter-spacing:1px;background:#eef4fd;padding:16px;border-radius:14px;text-align:center;word-break:break-all;margin:12px 0}
 .small{font-size:14px;color:#5b6778}
+.plan-page{display:none}
+.plan-page.show{display:block}
 footer{background:#0a1a33;color:#c5d3e8;padding:32px 0;font-size:14px}
 footer nav{margin-top:10px}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero-img{order:-1}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -68,7 +73,7 @@ footer nav{margin-top:10px}
     <nav>
       <a href="#download">Download</a>
       <a href="#guide">Guide</a>
-      <a href="#plans">Plans</a>
+      <a href="#plans" onclick="showPlans()">Plans</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -77,9 +82,14 @@ footer nav{margin-top:10px}
 <!-- 1. HERO -->
 <div class="hero">
   <div class="wrap">
-    <h1>Dukaan ka poora hisaab, ek app me</h1>
-    <p>Billing, udhar, stock, product photo, thermal printer aur auto backup. Chhoti dukan ke liye sab kuch ek hi app me.</p>
-    <a class="btn" href="#download">App download karein</a>
+    <div>
+      <h1>Dukaan ka poora hisaab, ek app me</h1>
+      <p>Billing, udhar, stock, product photo, thermal printer aur auto backup. Chhoti dukan ke liye sab kuch ek hi app me.</p>
+      <a class="btn" href="#download">App download karein</a>
+    </div>
+    <div class="hero-img">
+      <img src="Screenshot_20261221_132603.jpg" alt="DukanBill Home screen">
+    </div>
   </div>
 </div>
 
@@ -91,10 +101,12 @@ footer nav{margin-top:10px}
     <a class="btn green" href="DukanBill.apk" download>DukanBill.apk download karein</a>
 
     <div class="shots">
-      <img src="screen1.jpg" alt="Products screen" loading="lazy">
-      <img src="screen2.jpg" alt="Billing screen" loading="lazy">
-      <img src="screen3.jpg" alt="Udhar screen" loading="lazy">
-      <img src="screen4.jpg" alt="Earnings screen" loading="lazy">
+      <img src="Screenshot_20261221_132547.jpg" alt="Products screen" loading="lazy">
+      <img src="Screenshot_20261221_132558.jpg" alt="Billing screen" loading="lazy">
+      <img src="Screenshot_20261221_132551.jpg" alt="Udhar screen" loading="lazy">
+      <img src="Screenshot_20261221_132554.jpg" alt="Earnings screen" loading="lazy">
+      <img src="Screenshot_20261221_132609.jpg" alt="Settings screen" loading="lazy">
+      <img src="Screenshot_20261221_132614.jpg" alt="Printer aur backup screen" loading="lazy">
     </div>
 
     <div class="box">
@@ -116,27 +128,28 @@ footer nav{margin-top:10px}
     <h2>App kaise use karein</h2>
     <p class="sub">Pehli baar app kholne se bill banane tak, ye steps follow karein.</p>
     <div class="steps">
-      <div class="step"><b>1. Shop details bharein.</b> Settings me jayein, "Edit shop details" dabayein. Dukaan ka naam, phone, aur address daalein. Ye bill par chhapega.</div>
+      <div class="step"><b>1. Shop details bharein.</b> Settings me "Edit shop details" dabayein. Dukaan ka naam, phone, aur address daalein. Ye bill par chhapega.</div>
       <div class="step"><b>2. Products banayein.</b> Products tab me "+ Product" dabayein. Naam, selling price, unit (kg, packet, piece), aur stock quantity daalein. Chahein to photo bhi lagayein.</div>
-      <div class="step"><b>3. Folder (optional).</b> Products ko "+ Folder" se group karein, jaise Dal, Rice, Oil.</div>
-      <div class="step"><b>4. Bill banayein.</b> Billing tab me product par tap karke cart me daalein. Quantity + ya - se badlein. Cash, UPI, ya Udhar chunein.</div>
-      <div class="step"><b>5. Udhar.</b> Udhar bill me customer ka naam aur 10 digit phone daalna zaroori hai. Balance Udhar tab me dikhega.</div>
+      <div class="step"><b>3. Folder (optional).</b> "+ Folder" se products ko group karein, jaise Dal, Rice, Oil.</div>
+      <div class="step"><b>4. Bill banayein.</b> Billing tab me product par tap karke cart me daalein. + ya - se quantity badlein. Cash, UPI, ya Udhar chunein.</div>
+      <div class="step"><b>5. Udhar.</b> Udhar bill me customer ka naam aur 10 digit phone zaroori hai. Balance Udhar tab me dikhega.</div>
       <div class="step"><b>6. Earnings.</b> Earnings tab me aaj, hafte, aur mahine ki kamai dikhegi.</div>
       <div class="step"><b>7. Printer (199 plan se).</b> Phone ki Bluetooth settings me printer pair karein, phir Settings me "Choose printer" se chunein.</div>
       <div class="step"><b>8. Backup.</b> Data Download/DukanBill folder me apne aap save hota hai. App delete karke dobara install karne par data wapas aata hai.</div>
     </div>
-
     <div class="example">
-      <b>Example:</b> Dukaan me 1 kg Chini ka bill: Products me "Chini" banayein, price Rs 50 per kg, stock 20 kg. Billing me Chini par tap karein, 1 kg rakhein, Cash dabayein. Stock 19 kg ho jayega.
+      <b>Example:</b> Chini Products me Rs 50 per kg, stock 20 kg. Billing me Chini par tap karein, 1 kg rakhein, Cash dabayein. Stock 19 kg ho jayega.
     </div>
+    <p style="margin-top:18px"><a class="btn green" href="#plans" onclick="showPlans()" style="color:#fff">Plan kharidein</a></p>
   </div>
 </section>
 
-<!-- 4. PLANS (yahin par payment) -->
-<section id="plans" class="alt">
+<!-- 4. PLANS (alag section, sirf plan click par khulta hai) -->
+<section id="plans" class="alt plan-page">
   <div class="wrap">
     <h2>Plans</h2>
     <p class="sub">Plan chuniye, Razorpay se secure UPI payment kijiye. Payment ke baad yahin code dikhega.</p>
+
     <div class="plans" id="plans-grid"><p>Plans load ho rahe hain...</p></div>
 
     <div class="box" style="max-width:560px;margin-top:26px">
@@ -149,15 +162,20 @@ footer nav{margin-top:10px}
       <div class="example"><b>Example:</b> Rs 5 = 50 bill. Rs 10 = 100 bill.</div>
     </div>
 
-    <div class="secure" style="margin-top:22px">
+    <div class="secure">
       <b>Secure payment:</b> Payment Razorpay ke zariye hota hai. Sirf UPI (GPay, PhonePe, Paytm, BHIM). Payment confirm hone par hi code milta hai.
     </div>
 
     <div class="box" id="result-box" style="display:none;max-width:560px"></div>
 
     <div class="box" style="max-width:560px">
-      <h3>Code kahan daalein</h3>
-      <p class="small">App me: Settings → "Code daalein (DB- ya offline)" → code paste karein → "Check / Activate" dabayein. Internet on hona chahiye.</p>
+      <h3>Plan kharidne ke baad kya karein</h3>
+      <ol>
+        <li>Upar se plan ya bill pack chuniye, UPI se pay karein.</li>
+        <li>Payment ke baad yahin code dikhega. Copy kar lein.</li>
+        <li>App me Settings → "Code daalein (DB- ya offline)" me code daalein.</li>
+        <li>"Check / Activate" dabayein. Internet on hona chahiye.</li>
+      </ol>
       <div class="example"><b>Example:</b> Code <b>DB-K7P3-9HFQ-A2MT</b> daalne par status me "Bill credit: 50 bill baaki" dikhega.</div>
     </div>
 
@@ -233,6 +251,16 @@ footer nav{margin-top:10px}
 <script>
 var W = "https://dukanbill.growtrading453.workers.dev";
 var plans = [];
+
+// Plans section tabhi dikhega jab user "Plan kharidein" dabaye
+function showPlans() {
+  document.getElementById("plans").classList.add("show");
+  if (location.hash !== "#plans") history.replaceState(null, "", "#plans");
+  setTimeout(function () {
+    document.getElementById("plans").scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 30);
+}
+if (location.hash === "#plans") showPlans();
 
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 
