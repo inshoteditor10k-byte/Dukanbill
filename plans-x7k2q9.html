@@ -43,7 +43,7 @@ button:disabled{opacity:.6}
 
 <div class="body">
   <div class="wrap">
-    <p class="sub">Plan chuniye, Razorpay se secure UPI payment kijiye. Payment ke baad yahin code dikhega.</p>
+    <p class="sub">Plan chuniye, Razorpay se secure payment kijiye. Payment ke baad yahin code dikhega.</p>
 
     <div class="plans" id="plans-grid"><p>Plans load ho rahe hain...</p></div>
 
@@ -53,18 +53,18 @@ button:disabled{opacity:.6}
       <label for="rs" class="small">Rupees (Rs)</label>
       <input id="rs" type="number" min="1" max="10000" value="5" oninput="updBills()">
       <p id="bp" style="font-weight:700;margin-bottom:10px">Rs 5 = 50 bill</p>
-      <button class="green" onclick="buyBills()">UPI se pay karo</button>
+      <button class="green" onclick="buyBills()">Payment karo</button>
       <div class="example"><b>Example:</b> Rs 5 = 50 bill. Rs 10 = 100 bill.</div>
     </div>
 
-    <div class="secure"><b>Secure payment:</b> Payment Razorpay ke zariye hota hai. Sirf UPI (GPay, PhonePe, Paytm, BHIM). Payment confirm hone par hi code milta hai.</div>
+    <div class="secure"><b>Secure payment:</b> Payment Razorpay ke zariye hota hai (UPI aur Netbanking). Payment confirm hone par hi code milta hai.</div>
 
     <div class="box" id="result-box" style="display:none"></div>
 
     <div class="box">
       <h2>Plan kharidne ke baad</h2>
       <ol style="padding-left:20px;font-size:15px">
-        <li>Upar se plan ya bill pack chuniye, UPI se pay karein.</li>
+        <li>Upar se plan ya bill pack chuniye, payment karein.</li>
         <li>Payment ke baad yahin code dikhega. Copy kar lein.</li>
         <li>App me Settings → "Code daalein" me code daalein.</li>
         <li>"Check / Activate" dabayein. Internet on hona chahiye.</li>
@@ -101,7 +101,7 @@ function renderPlans() {
       '<div class="pname">' + esc(p.name) + '</div>' +
       '<div class="price">Rs ' + p.price + '</div>' +
       '<div class="desc">' + esc(p.desc) + '</div>' +
-      '<button onclick="buy(\'' + p.code + '\', 0, this)">UPI se pay karo</button>';
+      '<button onclick="buy(\'' + p.code + '\', 0, this)">Payment karo</button>';
     g.appendChild(card);
   });
 }
@@ -117,11 +117,11 @@ function buy(code, rupees, btn) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ plan: code, rupees: rupees || 0 })
   }).then(function (r) { return r.json(); }).then(function (j) {
-    if (!j.ok) { alert(j.error); resetBtn(btn, "UPI se pay karo"); return; }
+    if (!j.ok) { alert(j.error); resetBtn(btn, "Payment karo"); return; }
     openCheckout(j, btn);
   }).catch(function () {
     alert("Server se baat nahi hui. Internet check karein.");
-    resetBtn(btn, "UPI se pay karo");
+    resetBtn(btn, "Payment karo");
   });
 }
 
@@ -134,16 +134,16 @@ function openCheckout(order, btn) {
     description: order.name,
     order_id: order.order_id,
     theme: { color: "#1565c0" },
-    method: { upi: true, card: false, netbanking: false, wallet: false, emi: false, paylater: false },
+    method: { upi: true, netbanking: true, card: false, wallet: false, emi: false, paylater: false },
     handler: function () {
       showWaiting();
       claimCode(order.order_id, 0);
     },
-    modal: { ondismiss: function () { resetBtn(btn, "UPI se pay karo"); } }
+    modal: { ondismiss: function () { resetBtn(btn, "Payment karo"); } }
   });
   rz.on("payment.failed", function () {
     alert("Payment fail ho gaya. Dobara try karein.");
-    resetBtn(btn, "UPI se pay karo");
+    resetBtn(btn, "Payment karo");
   });
   rz.open();
 }
