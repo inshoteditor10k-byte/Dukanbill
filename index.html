@@ -13,34 +13,33 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f7fc;color:#12203a;line-height:1.65;overflow-x:hidden}
 a{color:#1565c0;text-decoration:none}
 .wrap{max-width:1080px;margin:auto;padding:0 18px}
-header{position:sticky;top:0;z-index:9;background:rgba(13,71,161,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff}
+header{position:sticky;top:0;z-index:9;background:rgba(13,71,161,.95);color:#fff}
 .nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;padding-bottom:12px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
 .brand img{width:36px;height:36px;border-radius:9px}
 nav{display:flex;gap:14px;flex-wrap:wrap}
 nav a,footer a{color:#fff;font-size:14px}
-.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#1565c0,#082c63);color:#fff;padding:70px 0 80px}
-.hero:before,.hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;filter:blur(70px);opacity:.4;animation:float 9s ease-in-out infinite}
-.hero:before{background:#4fc3f7;top:-120px;right:-80px}
-.hero:after{background:#26a69a;bottom:-150px;left:-100px}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
-h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin-bottom:14px}
-.hero p{font-size:17px;opacity:.95;margin-bottom:12px}
-.hero-img{display:flex;justify-content:center}
-.hero-img img{width:100%;max-width:320px;border-radius:26px;box-shadow:0 24px 60px #0006;background:#fff}
-.btn{display:inline-block;background:#fff;color:#0d47a1;padding:13px 24px;border-radius:12px;font-weight:700;margin-top:18px;box-shadow:0 14px 30px #0003;transition:transform .2s}
-.btn:hover{transform:translateY(-3px)}
+.hero{background:linear-gradient(135deg,#1565c0,#082c63);color:#fff;padding:60px 0 70px;text-align:center}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin-bottom:14px}
+.hero p{font-size:17px;opacity:.95;max-width:640px;margin:0 auto 10px}
+.btn{display:inline-block;background:#fff;color:#0d47a1;padding:13px 24px;border-radius:12px;font-weight:700;margin-top:18px;box-shadow:0 14px 30px #0003}
 .btn.green{background:#1b8a3a;color:#fff}
-section{padding:64px 0;border-bottom:1px solid #e1e8f3}
+section{padding:56px 0;border-bottom:1px solid #e1e8f3}
 section.alt{background:#fff}
-h2{font-size:28px;line-height:1.25;margin-bottom:14px;color:#0d47a1}
-h3{font-size:18px;margin:16px 0 6px}
+h2{font-size:28px;line-height:1.25;margin-bottom:12px;color:#0d47a1}
+h3{font-size:18px;margin:14px 0 6px}
 p,li{margin-bottom:9px}
 ul,ol{padding-left:22px}
-.sub{color:#5b6778;margin-bottom:26px}
+.sub{color:#5b6778;margin-bottom:22px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:20px}
+.shots img{width:100%;border-radius:18px;background:#e9eef7;box-shadow:0 10px 26px #0b1f4220;display:block}
+.box{background:#eef4fd;border-radius:16px;padding:18px 20px;margin-top:16px}
+.steps{display:grid;gap:14px;margin-top:10px}
+.step{background:#fff;border:1px solid #e3e9f3;border-radius:16px;padding:16px 18px}
+.step b{color:#0d47a1}
+.example{background:#f5f9ff;border-left:4px solid #1565c0;border-radius:10px;padding:14px 16px;margin-top:12px}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.card{background:#fff;border:1px solid #e3e9f3;border-radius:20px;padding:24px;display:flex;flex-direction:column;position:relative;transition:transform .3s,box-shadow .3s}
-.card:hover{transform:translateY(-6px);box-shadow:0 24px 46px #1565c024}
+.card{background:#fff;border:1px solid #e3e9f3;border-radius:20px;padding:24px;display:flex;flex-direction:column;position:relative}
 .card.hi{border:2px solid #1565c0}
 .badge{position:absolute;top:-12px;right:16px;background:#1565c0;color:#fff;font-size:12px;padding:4px 12px;border-radius:999px;font-weight:700}
 .pname{font-size:18px;font-weight:700}
@@ -50,24 +49,15 @@ input{width:100%;padding:12px;border-radius:12px;border:1px solid #cdd6e3;font-s
 button{width:100%;margin-top:auto;background:#1565c0;color:#fff;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:700;cursor:pointer}
 button.green{background:#1b8a3a}
 button:disabled{opacity:.6}
-.box{background:#eef4fd;border-radius:16px;padding:18px 20px;margin-top:14px}
-.example{background:#f5f9ff;border-left:4px solid #1565c0;border-radius:10px;padding:14px 16px;margin-top:12px;font-size:15px}
 .warn{background:#fff6e6;border-radius:16px;padding:14px 18px;margin-top:14px;font-size:14px}
-.secure{display:flex;gap:14px;align-items:flex-start;background:#eefaf1;border-radius:16px;padding:18px 20px}
-.secure b{color:#1b8a3a}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.feat div{background:#fff;border:1px solid #e3e9f3;border-radius:16px;padding:18px}
+.secure{background:#eefaf1;border-radius:16px;padding:16px 20px}
 .result{margin-top:12px;font-weight:600}
 .ok{color:#1b8a3a}.bad{color:#d32f2f}
 .code{font-size:24px;font-weight:800;letter-spacing:1px;background:#eef4fd;padding:16px;border-radius:14px;text-align:center;word-break:break-all;margin:12px 0}
 .small{font-size:14px;color:#5b6778}
 footer{background:#0a1a33;color:#c5d3e8;padding:32px 0;font-size:14px}
 footer nav{margin-top:10px}
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
-.reveal.in{opacity:1;transform:none}
-@keyframes float{50%{transform:translateY(-12px)}}
-@media (max-width:760px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero-img{order:-1}.secure{flex-direction:column}}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -77,156 +67,113 @@ footer nav{margin-top:10px}
     <div class="brand"><img src="logo.png" alt="DukanBill logo">DukanBill</div>
     <nav>
       <a href="#download">Download</a>
+      <a href="#guide">Guide</a>
       <a href="#plans">Plans</a>
-      <a href="#features">Features</a>
-      <a href="#payment">Payment</a>
-      <a href="#code">Code</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 
-<!-- 1. HERO: sabse upar app ka photo -->
+<!-- 1. HERO -->
 <div class="hero">
   <div class="wrap">
-    <div>
-      <h1>Dukaan ka poora hisaab, ek app me</h1>
-      <p>Billing, udhar, stock, product photo, thermal printer aur auto backup. Chhoti dukan ke liye sab kuch ek hi app me.</p>
-      <a class="btn" href="#download">App download karein</a>
-    </div>
-    <div class="hero-img">
-      <img src="screen1.jpg" alt="DukanBill app ki screen">
-    </div>
+    <h1>Dukaan ka poora hisaab, ek app me</h1>
+    <p>Billing, udhar, stock, product photo, thermal printer aur auto backup. Chhoti dukan ke liye sab kuch ek hi app me.</p>
+    <a class="btn" href="#download">App download karein</a>
   </div>
 </div>
 
-<!-- 2. DOWNLOAD APP -->
+<!-- 2. DOWNLOAD APP + SCREENSHOTS -->
 <section id="download" class="alt">
-  <div class="wrap reveal">
-    <h2>App download karein</h2>
+  <div class="wrap">
+    <h2>Download app</h2>
     <p class="sub">Android phone par DukanBill ka APK download karke install karein.</p>
     <a class="btn green" href="DukanBill.apk" download>DukanBill.apk download karein</a>
-    <div class="box" style="margin-top:18px">
+
+    <div class="shots">
+      <img src="screen1.jpg" alt="Products screen" loading="lazy">
+      <img src="screen2.jpg" alt="Billing screen" loading="lazy">
+      <img src="screen3.jpg" alt="Udhar screen" loading="lazy">
+      <img src="screen4.jpg" alt="Earnings screen" loading="lazy">
+    </div>
+
+    <div class="box">
       <h3>Install kaise karein</h3>
       <ol>
         <li>Upar wale button se APK download karein.</li>
-        <li>Download hone ke baad notification ya Files app me file par tap karein.</li>
+        <li>Download hone ke baad Files app me file par tap karein.</li>
         <li>Phone poochhe to "Is source se install ki permission" ON karein.</li>
         <li>Install karke app kholein, aur data ki permission ko Allow karein.</li>
       </ol>
-      <p class="small">Agar phone par "Unsafe" ya "Play Protect" ki chetavni aaye, to "Install anyway" chunein. App bina Play Store ke aata hai.</p>
+      <p class="small">Agar "Unsafe" ya "Play Protect" ki chetavni aaye, to "Install anyway" chunein.</p>
     </div>
   </div>
 </section>
 
-<!-- 3. PLANS -->
-<section id="plans">
+<!-- 3. APP KAISE USE KAREIN (GUIDE) -->
+<section id="guide">
   <div class="wrap">
-    <div class="reveal">
-      <h2>Plans</h2>
-      <p class="sub">Plan chuniye, Razorpay se secure UPI payment kijiye. Payment ke baad ek redeem code milega.</p>
+    <h2>App kaise use karein</h2>
+    <p class="sub">Pehli baar app kholne se bill banane tak, ye steps follow karein.</p>
+    <div class="steps">
+      <div class="step"><b>1. Shop details bharein.</b> Settings me jayein, "Edit shop details" dabayein. Dukaan ka naam, phone, aur address daalein. Ye bill par chhapega.</div>
+      <div class="step"><b>2. Products banayein.</b> Products tab me "+ Product" dabayein. Naam, selling price, unit (kg, packet, piece), aur stock quantity daalein. Chahein to photo bhi lagayein.</div>
+      <div class="step"><b>3. Folder (optional).</b> Products ko "+ Folder" se group karein, jaise Dal, Rice, Oil.</div>
+      <div class="step"><b>4. Bill banayein.</b> Billing tab me product par tap karke cart me daalein. Quantity + ya - se badlein. Cash, UPI, ya Udhar chunein.</div>
+      <div class="step"><b>5. Udhar.</b> Udhar bill me customer ka naam aur 10 digit phone daalna zaroori hai. Balance Udhar tab me dikhega.</div>
+      <div class="step"><b>6. Earnings.</b> Earnings tab me aaj, hafte, aur mahine ki kamai dikhegi.</div>
+      <div class="step"><b>7. Printer (199 plan se).</b> Phone ki Bluetooth settings me printer pair karein, phir Settings me "Choose printer" se chunein.</div>
+      <div class="step"><b>8. Backup.</b> Data Download/DukanBill folder me apne aap save hota hai. App delete karke dobara install karne par data wapas aata hai.</div>
     </div>
+
+    <div class="example">
+      <b>Example:</b> Dukaan me 1 kg Chini ka bill: Products me "Chini" banayein, price Rs 50 per kg, stock 20 kg. Billing me Chini par tap karein, 1 kg rakhein, Cash dabayein. Stock 19 kg ho jayega.
+    </div>
+  </div>
+</section>
+
+<!-- 4. PLANS (yahin par payment) -->
+<section id="plans" class="alt">
+  <div class="wrap">
+    <h2>Plans</h2>
+    <p class="sub">Plan chuniye, Razorpay se secure UPI payment kijiye. Payment ke baad yahin code dikhega.</p>
     <div class="plans" id="plans-grid"><p>Plans load ho rahe hain...</p></div>
 
-    <div class="box reveal" style="max-width:560px;margin-top:26px">
+    <div class="box" style="max-width:560px;margin-top:26px">
       <h3>Bill pack (custom)</h3>
       <p class="small">Rs 1 = 10 bill. Jitne bill chahiye, utne rupee daalein.</p>
       <label for="rs" class="small">Rupees (Rs)</label>
       <input id="rs" type="number" min="1" max="10000" value="5" oninput="updBills()">
       <p id="bp" style="font-weight:700;margin-bottom:10px">Rs 5 = 50 bill</p>
       <button class="green" onclick="buyBills()">UPI se pay karo</button>
-      <div class="example">
-        <b>Example:</b> Rs 5 daalein, to 50 bill milenge. Rs 10 daalein, to 100 bill milenge.
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 4. FEATURES (purane sab feature) -->
-<section id="features" class="alt">
-  <div class="wrap reveal">
-    <h2>Features</h2>
-    <p class="sub">Dukaan chalane ke liye zaroori sab kuch, ek hi app me.</p>
-    <div class="feat">
-      <div><h3>Naya bill</h3><p>Product list se cart banayein. Cash, UPI, ya udhar me bill karein.</p></div>
-      <div><h3>Products aur folder</h3><p>Folder me products rakhein, unit (kg, gram, litre, packet, piece) chunein, aur photo lagayein.</p></div>
-      <div><h3>Stock</h3><p>Stock kam hone par alert. Bill banne par stock apne aap kam hota hai.</p></div>
-      <div><h3>Udhar</h3><p>Customer ka naam, phone aur address (GPS ya map se). Udhar ka balance aur payment entry.</p></div>
-      <div><h3>Bill photo</h3><p>Bill ko logo ke saath photo (PNG) bana kar WhatsApp par bhejein.</p></div>
-      <div><h3>Thermal printer</h3><p>Bluetooth printer se 58mm ya 80mm bill print karein.</p></div>
-      <div><h3>Earnings</h3><p>Aaj, hafta aur mahine ki kamai. Sabse zyada bikne wale items ki list.</p></div>
-      <div><h3>Discount</h3><p>Bill par discount dein, total apne aap sahi hota hai.</p></div>
-      <div><h3>Shop details</h3><p>Dukaan ka naam, address, phone aur map location bill par print hota hai.</p></div>
-      <div><h3>Auto backup</h3><p>Data Download/DukanBill folder me apne aap save hota hai. App delete karke dobara install karne par data wapas aata hai.</p></div>
-      <div><h3>Restore</h3><p>Backup text se data wapas laayein. Purana data replace hota hai.</p></div>
-      <div><h3>UPI QR</h3><p>Apna UPI ID daalein, aur bill par QR dikhayein. Paisa aane par "Payment mil gaya" dabayein.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 5. SECURE PAYMENT -->
-<section id="payment">
-  <div class="wrap reveal">
-    <h2>Secure payment</h2>
-    <div class="secure">
-      <div>
-        <p><b>Razorpay</b> ke zariye payment hota hai, jo bharat ka bharosemand payment gateway hai.</p>
-        <ul>
-          <li>Payment sirf UPI se hota hai (GPay, PhonePe, Paytm, BHIM, ya koi bhi UPI app).</li>
-          <li>Aapke UPI ya bank ki jaankari hamare server par save nahi hoti.</li>
-          <li>Payment confirm hone ke baad hi code dikhta hai. Fail payment par code nahi milta.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 6. CODE KAISE DAALEIN -->
-<section id="code" class="alt">
-  <div class="wrap reveal">
-    <h2>Code kahan aur kaise daalein</h2>
-    <ol>
-      <li>Upar <b>Plans</b> me se plan chuniye, ya bill pack ki rupee daalein.</li>
-      <li><b>UPI se pay karo</b> dabayein. Razorpay ka UPI page khulega.</li>
-      <li>Payment hone ke baad yahin website par <b>DB-XXXX-XXXX-XXXX</b> wala code dikhega. Ise copy kar lein.</li>
-      <li>Phone me DukanBill app kholein. <b>Settings</b> me jayein.</li>
-      <li><b>"Code daalein"</b> button dabayein, code paste karein, aur <b>Check / Activate</b> dabayein.</li>
-      <li>Internet on hona chahiye. Code ek hi baar chalega.</li>
-    </ol>
-
-    <div class="example">
-      <b>Example:</b> Aapne Rs 5 ka bill pack liya. Website par code <b>DB-K7P3-9HFQ-A2MT</b> dikha. App me Settings → "Code daalein" me ye code daalein. Status me "Bill credit: 50 bill baaki" dikhega.
+      <div class="example"><b>Example:</b> Rs 5 = 50 bill. Rs 10 = 100 bill.</div>
     </div>
 
-    <div class="example">
-      <b>Example 2:</b> 199 plan liya. Code daalne ke baad status me "Sab unlock active: 30 din baaki" dikhega, aur Billing, Udhar, Products, Earnings sab khul jayenge.
+    <div class="secure" style="margin-top:22px">
+      <b>Secure payment:</b> Payment Razorpay ke zariye hota hai. Sirf UPI (GPay, PhonePe, Paytm, BHIM). Payment confirm hone par hi code milta hai.
+    </div>
+
+    <div class="box" id="result-box" style="display:none;max-width:560px"></div>
+
+    <div class="box" style="max-width:560px">
+      <h3>Code kahan daalein</h3>
+      <p class="small">App me: Settings → "Code daalein (DB- ya offline)" → code paste karein → "Check / Activate" dabayein. Internet on hona chahiye.</p>
+      <div class="example"><b>Example:</b> Code <b>DB-K7P3-9HFQ-A2MT</b> daalne par status me "Bill credit: 50 bill baaki" dikhega.</div>
     </div>
 
     <div class="box" style="max-width:560px">
       <h3>Code check karein</h3>
-      <p class="small">Code daalne se pehle check karein ki wo valid hai ya nahi.</p>
       <input id="chk" placeholder="DB-XXXX-XXXX-XXXX">
       <button onclick="checkCode()">Check karo</button>
       <div class="result" id="chk-res"></div>
     </div>
 
-    <div class="box" id="result-box" style="display:none;max-width:560px"></div>
-
     <div class="warn">Ek code ek hi phone par, ek hi baar chalega. Chalne ke baad dusre phone par "Used" dikhega.</div>
   </div>
 </section>
 
-<section id="about">
-  <div class="wrap reveal">
-    <h2>About Us</h2>
-    <p><b>DukanBill</b> ek chhota billing app hai, jo kirana aur chhoti dukanon ke liye banaya gaya hai. Maqsad hai ki dukandar ko bill banane, stock sambhalne aur udhar ka hisaab rakhne ke liye mehenga software na lena pade.</p>
-    <p>Ye app <b>Shailesh Kumar Singh</b> (Proprietor) ke under chalaya jata hai.</p>
-    <p><b>Business address:</b> Banka, Hunterganj, Chatra, Jharkhand, India</p>
-  </div>
-</section>
-
-<section id="contact" class="alt">
-  <div class="wrap reveal">
+<section id="contact">
+  <div class="wrap">
     <h2>Contact Us</h2>
     <p><b>Naam:</b> Shailesh Kumar Singh</p>
     <p><b>Email:</b> <a href="mailto:supportnoteshub@gmail.com">supportnoteshub@gmail.com</a></p>
@@ -234,44 +181,38 @@ footer nav{margin-top:10px}
   </div>
 </section>
 
-<section id="refund">
-  <div class="wrap reveal">
+<section id="refund" class="alt">
+  <div class="wrap">
     <h2>Refund aur Cancellation Policy</h2>
     <ul>
-      <li>DukanBill ek digital software service hai. Plan ya bill pack ka code payment ke baad turant dikhta hai.</li>
+      <li>DukanBill ek digital software service hai. Plan ka code payment ke baad turant dikhta hai.</li>
       <li>Code dikhne ke baad ya app me redeem hone ke baad refund nahi hota.</li>
-      <li>Payment ho gaya par code na dikhe, ya double payment ho, to <a href="#contact">email par contact karein</a>. Hum payment gateway ke saath check karke madad karenge.</li>
+      <li>Payment ho gaya par code na dikhe, ya double payment ho, to <a href="#contact">email par contact karein</a>.</li>
       <li>Refund gateway ke niyam ke hisaab se kuch working days me aata hai.</li>
     </ul>
   </div>
 </section>
 
-<section id="terms" class="alt">
-  <div class="wrap reveal">
+<section id="terms">
+  <div class="wrap">
     <h2>Terms and Conditions</h2>
     <ul>
       <li>Ek code ek phone aur ek baar ke liye hai. Code 1 saal tak redeem ho sakta hai.</li>
       <li>Bill, stock aur udhar ki jaankari sahi rakhne ki zimmedari dukandar ki hai.</li>
       <li>Software ka use sirf kanooni kaam ke liye karein.</li>
-      <li>Plan ki price aur features badle ja sakte hain. Kharidi hui plan ki muddat par koi asar nahi hoga.</li>
-      <li>Online payment par payment gateway (Razorpay) ke terms bhi lagu honge.</li>
+      <li>Plan ki price aur features badle ja sakte hain. Kharidi hui plan ki muddat par asar nahi hoga.</li>
+      <li>Online payment par Razorpay ke terms bhi lagu honge.</li>
       <li>Vivad ki sunwai Chatra (Jharkhand) ki adalat me hogi.</li>
     </ul>
   </div>
 </section>
 
 <section id="privacy" class="alt">
-  <div class="wrap reveal">
+  <div class="wrap">
     <h2>Privacy Policy</h2>
     <p>Products, photos, bills, customer ke naam, phone, address aur dukaan ki jaankari aapke phone me save hoti hai. Ye hamare server par nahi jati.</p>
-    <p>Online payment ke liye humara server sirf order ID, plan, aur payment status yaad rakhta hai. Payment card ya UPI ki jaankari hum nahi dekhte, wo payment gateway ke paas hoti hai.</p>
-    <h3>Permissions</h3>
-    <ul>
-      <li><b>Location:</b> dukaan ya customer ka address chunne ke liye.</li>
-      <li><b>Bluetooth:</b> thermal printer ke liye.</li>
-      <li><b>Camera aur storage:</b> product photo aur backup ke liye.</li>
-      <li><b>Internet:</b> code redeem karne aur map ke liye.</li>
-    </ul>
+    <p>Online payment ke liye server sirf order ID, plan, aur payment status yaad rakhta hai. Card ya UPI ki jaankari payment gateway ke paas hoti hai.</p>
+    <p><b>Permissions:</b> Location (address ke liye), Bluetooth (printer), Camera aur storage (photo aur backup), Internet (code aur map).</p>
     <p>Last updated: 26 December 2026.</p>
   </div>
 </section>
@@ -280,7 +221,7 @@ footer nav{margin-top:10px}
   <div class="wrap">
     <p>&copy; 2026 DukanBill. Sab adhikar surakshit.</p>
     <nav>
-      <a href="#about">About</a>
+      <a href="#guide">Guide</a>
       <a href="#contact">Contact</a>
       <a href="#refund">Refund</a>
       <a href="#terms">Terms</a>
@@ -292,15 +233,6 @@ footer nav{margin-top:10px}
 <script>
 var W = "https://dukanbill.growtrading453.workers.dev";
 var plans = [];
-
-if ("IntersectionObserver" in window) {
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, { threshold: 0.1 });
-  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
-} else {
-  document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
-}
 
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 
@@ -341,7 +273,7 @@ function buy(code, rupees, btn) {
 }
 
 function openCheckout(order, btn) {
-  var opts = {
+  var rz = new Razorpay({
     key: order.key_id,
     amount: order.amount,
     currency: "INR",
@@ -355,8 +287,7 @@ function openCheckout(order, btn) {
       claimCode(order.order_id, 0);
     },
     modal: { ondismiss: function () { resetBtn(btn, "UPI se pay karo"); } }
-  };
-  var rz = new Razorpay(opts);
+  });
   rz.on("payment.failed", function () {
     alert("Payment fail ho gaya. Dobara try karein.");
     resetBtn(btn, "UPI se pay karo");
@@ -368,6 +299,7 @@ function showWaiting() {
   var box = document.getElementById("result-box");
   box.style.display = "block";
   box.innerHTML = '<h3>Payment check ho raha hai...</h3><p class="small">Kripya ruke. Payment confirm hote hi code yahin dikhega.</p>';
+  box.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 function claimCode(orderId, tries) {
