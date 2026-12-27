@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>DukanBill Plans</title>
+<link rel="icon" href="logo.png">
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f7fc;color:#12203a;line-height:1.6;min-height:100vh}
+.top{background:linear-gradient(135deg,#1565c0,#082c63);color:#fff;padding:18px 0}
+.wrap{max-width:1080px;margin:auto;padding:0 18px}
+.top h1{font-size:24px}
+.body{padding:26px 0 50px}
+h2{font-size:20px;color:#0d47a1;margin:0 0 10px}
+.sub{color:#5b6778;margin-bottom:16px;font-size:15px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e3e9f3;border-radius:20px;padding:22px;display:flex;flex-direction:column;position:relative}
+.card.hi{border:2px solid #1565c0}
+.badge{position:absolute;top:-12px;right:16px;background:#1565c0;color:#fff;font-size:12px;padding:4px 12px;border-radius:999px;font-weight:700}
+.pname{font-size:18px;font-weight:700}
+.price{font-size:32px;font-weight:800;margin:10px 0 4px}
+.desc{color:#5b6778;font-size:14px;margin-bottom:12px;min-height:40px}
+.box{background:#fff;border:1px solid #e3e9f3;border-radius:16px;padding:18px 20px;margin-top:16px;max-width:560px}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid #cdd6e3;font-size:16px;margin:6px 0 10px}
+button{width:100%;margin-top:auto;background:#1565c0;color:#fff;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:700;cursor:pointer}
+button.green{background:#1b8a3a}
+button:disabled{opacity:.6}
+.example{background:#f5f9ff;border-left:4px solid #1565c0;border-radius:10px;padding:12px 14px;margin-top:12px;font-size:14px}
+.secure{background:#eefaf1;border-radius:16px;padding:14px 18px;margin-top:18px;max-width:560px;font-size:14px}
+.warn{background:#fff6e6;border-radius:16px;padding:12px 16px;margin-top:14px;max-width:560px;font-size:14px}
+.result{margin-top:12px;font-weight:600}
+.ok{color:#1b8a3a}.bad{color:#d32f2f}
+.code{font-size:22px;font-weight:800;letter-spacing:1px;background:#eef4fd;padding:14px;border-radius:14px;text-align:center;word-break:break-all;margin:12px 0}
+.small{font-size:14px;color:#5b6778}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap"><h1>DukanBill Plans</h1></div></div>
+
+<div class="body">
+  <div class="wrap">
+    <p class="sub">Plan chuniye, Razorpay se secure UPI payment kijiye. Payment ke baad yahin code dikhega.</p>
+
+    <div class="plans" id="plans-grid"><p>Plans load ho rahe hain...</p></div>
+
+    <div class="box">
+      <h2>Bill pack (custom)</h2>
+      <p class="small">Rs 1 = 10 bill. Jitne bill chahiye, utne rupee daalein.</p>
+      <label for="rs" class="small">Rupees (Rs)</label>
+      <input id="rs" type="number" min="1" max="10000" value="5" oninput="updBills()">
+      <p id="bp" style="font-weight:700;margin-bottom:10px">Rs 5 = 50 bill</p>
+      <button class="green" onclick="buyBills()">UPI se pay karo</button>
+      <div class="example"><b>Example:</b> Rs 5 = 50 bill. Rs 10 = 100 bill.</div>
+    </div>
+
+    <div class="secure"><b>Secure payment:</b> Payment Razorpay ke zariye hota hai. Sirf UPI (GPay, PhonePe, Paytm, BHIM). Payment confirm hone par hi code milta hai.</div>
+
+    <div class="box" id="result-box" style="display:none"></div>
+
+    <div class="box">
+      <h2>Plan kharidne ke baad</h2>
+      <ol style="padding-left:20px;font-size:15px">
+        <li>Upar se plan ya bill pack chuniye, UPI se pay karein.</li>
+        <li>Payment ke baad yahin code dikhega. Copy kar lein.</li>
+        <li>App me Settings → "Code daalein" me code daalein.</li>
+        <li>"Check / Activate" dabayein. Internet on hona chahiye.</li>
+      </ol>
+      <div class="example"><b>Example:</b> Code <b>DB-K7P3-9HFQ-A2MT</b> daalne par status me "Bill credit: 50 bill baaki" dikhega.</div>
+    </div>
+
+    <div class="box">
+      <h2>Code check karein</h2>
+      <input id="chk" placeholder="DB-XXXX-XXXX-XXXX">
+      <button onclick="checkCode()">Check karo</button>
+      <div class="result" id="chk-res"></div>
+    </div>
+
+    <div class="warn">Ek code ek hi phone par, ek hi baar chalega. Chalne ke baad dusre phone par "Used" dikhega.</div>
+  </div>
+</div>
+
+<script>
+var W = "https://dukanbill.growtrading453.workers.dev";
+var plans = [];
+
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+function renderPlans() {
+  var g = document.getElementById("plans-grid");
+  g.innerHTML = "";
+  plans.forEach(function (p) {
+    if (p.bills) return;
+    var card = document.createElement("div");
+    card.className = "card" + (p.code === "B" ? " hi" : "");
+    card.innerHTML =
+      (p.code === "B" ? '<span class="badge">Popular</span>' : "") +
+      '<div class="pname">' + esc(p.name) + '</div>' +
+      '<div class="price">Rs ' + p.price + '</div>' +
+      '<div class="desc">' + esc(p.desc) + '</div>' +
+      '<button onclick="buy(\'' + p.code + '\', 0, this)">UPI se pay karo</button>';
+    g.appendChild(card);
+  });
+}
+
+function resetBtn(btn, text) {
+  if (btn) { btn.disabled = false; btn.textContent = text; }
+}
+
+function buy(code, rupees, btn) {
+  if (btn) { btn.disabled = true; btn.textContent = "Ruko..."; }
+  fetch(W + "/order", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ plan: code, rupees: rupees || 0 })
+  }).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j.ok) { alert(j.error); resetBtn(btn, "UPI se pay karo"); return; }
+    openCheckout(j, btn);
+  }).catch(function () {
+    alert("Server se baat nahi hui. Internet check karein.");
+    resetBtn(btn, "UPI se pay karo");
+  });
+}
+
+function openCheckout(order, btn) {
+  var rz = new Razorpay({
+    key: order.key_id,
+    amount: order.amount,
+    currency: "INR",
+    name: "DukanBill",
+    description: order.name,
+    order_id: order.order_id,
+    theme: { color: "#1565c0" },
+    method: { upi: true, card: false, netbanking: false, wallet: false, emi: false, paylater: false },
+    handler: function () {
+      showWaiting();
+      claimCode(order.order_id, 0);
+    },
+    modal: { ondismiss: function () { resetBtn(btn, "UPI se pay karo"); } }
+  });
+  rz.on("payment.failed", function () {
+    alert("Payment fail ho gaya. Dobara try karein.");
+    resetBtn(btn, "UPI se pay karo");
+  });
+  rz.open();
+}
+
+function showWaiting() {
+  var box = document.getElementById("result-box");
+  box.style.display = "block";
+  box.innerHTML = '<h2>Payment check ho raha hai...</h2><p class="small">Kripya ruke. Payment confirm hote hi code yahin dikhega.</p>';
+  box.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function claimCode(orderId, tries) {
+  fetch(W + "/claim", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ order_id: orderId })
+  }).then(function (r) { return r.json(); }).then(function (j) {
+    var box = document.getElementById("result-box");
+    box.style.display = "block";
+    if (!j.ok) { box.innerHTML = '<h2 class="bad">Error</h2><p>' + esc(j.error) + '</p>'; return; }
+    if (!j.paid) {
+      if (tries < 10) { setTimeout(function () { claimCode(orderId, tries + 1); }, 3000); return; }
+      box.innerHTML = '<h2 class="bad">Payment abhi confirm nahi hua</h2><p class="small">Thodi der baad refresh karein. Paisa kata ho to supportnoteshub@gmail.com par order ID bhejein: ' + esc(orderId) + '</p>';
+      return;
+    }
+    box.innerHTML =
+      '<h2 class="ok">Payment ho gaya</h2>' +
+      '<p><b>' + esc(j.name) + '</b></p>' +
+      '<div class="code" id="codeText">' + esc(j.code) + '</div>' +
+      '<p class="small">Validity: ' + new Date(j.expires).toLocaleDateString("en-IN") + " tak (1 saal). Ek code ek hi phone par, ek hi baar chalega.</p>" +
+      '<button onclick="navigator.clipboard.writeText(document.getElementById(\'codeText\').textContent);this.textContent=\'Copy ho gaya\';">Code copy karein</button>';
+  }).catch(function () {
+    document.getElementById("result-box").innerHTML = '<p class="bad">Server se baat nahi hui. Internet check karein.</p>';
+  });
+}
+
+function updBills() {
+  var n = parseInt(document.getElementById("rs").value, 10) || 0;
+  document.getElementById("bp").textContent = n >= 1 ? "Rs " + n + " = " + (n * 10) + " bill" : "Kam se kam Rs 1";
+}
+
+function buyBills() {
+  var n = parseInt(document.getElementById("rs").value, 10) || 0;
+  if (n < 1) { alert("Kam se kam Rs 1"); return; }
+  if (n > 10000) { alert("Zyada se zyada Rs 10000"); return; }
+  buy("K", n, null);
+}
+
+function checkCode() {
+  var code = document.getElementById("chk").value.trim().toUpperCase();
+  var out = document.getElementById("chk-res");
+  out.textContent = "Check ho raha hai...";
+  fetch(W + "/check", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ code: code })
+  }).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j.ok) { out.innerHTML = '<span class="bad">' + esc(j.error) + '</span>'; return; }
+    if (j.status === "valid") out.innerHTML = '<span class="ok">Valid: ' + esc(j.name) + ' (app me daal sakte hain)</span>';
+    else if (j.status === "used") out.innerHTML = '<span class="bad">Used: ye code pehle use ho chuka hai</span>';
+    else out.innerHTML = '<span class="bad">Expired: validity khatam ho gayi</span>';
+  }).catch(function () { out.innerHTML = '<span class="bad">Server se baat nahi hui</span>'; });
+}
+
+fetch(W + "/plans").then(function (r) { return r.json(); }).then(function (j) {
+  plans = j.plans || [];
+  renderPlans();
+}).catch(function () {
+  document.getElementById("plans-grid").innerHTML = "<p>Plans load nahi hue. Internet check karein.</p>";
+});
+</script>
+</body>
+</html>
